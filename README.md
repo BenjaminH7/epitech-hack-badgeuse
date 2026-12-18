@@ -1,96 +1,96 @@
-# Projet de Cybersécurité — Vérification de la Sécurité des Données
+# Cybersecurity Project — Data Security Verification
 
-> ⚠️ **À des fins pédagogiques uniquement.**
+> ⚠️ **For educational purposes only.**
 
 ## Description
 
-Ce projet est un exercice de cybersécurité conçu pour analyser et vérifier la sécurité des données dans un environnement contrôlé. Il a pour objectif d'identifier les vulnérabilités potentielles et de sensibiliser aux bonnes pratiques de sécurité informatique.
+This project is a cybersecurity exercise designed to analyze and verify data security in a controlled environment. Its goal is to identify potential vulnerabilities and raise awareness of good information security practices.
 
-## Objectifs pédagogiques
+## Learning objectives
 
-- Comprendre les mécanismes d'authentification et leurs failles
-- Identifier les risques liés à la gestion des données
-- Appliquer les bonnes pratiques de sécurisation des applications web
+- Understand authentication mechanisms and their weaknesses
+- Identify risks related to data management
+- Apply best practices for securing web applications
 
-## Avertissement
+## Disclaimer
 
-Ce projet est strictement réservé à un usage éducatif. Toute utilisation à des fins malveillantes ou non autorisées est illégale et contraire à l'éthique.
+This project is strictly reserved for educational use. Any use for malicious or unauthorized purposes is illegal and unethical.
 
 
-## Exemples de requêtes :
- 
+## Example requests:
+
  fetch("https://api.badger.epihub.eu/api/sessions/date/2026-03-30")
   .then(res => res.json())
   .then(data => {
-    console.log("🚨 FUITE DE DONNÉES CONFIRMÉE !");
-    console.table(data); // Affiche les sessions sous forme de joli tableau
+    console.log("🚨 DATA LEAK CONFIRMED!");
+    console.table(data); // Displays the sessions as a nice table
   });
 
- Maintenant qu'un attaquant a une liste d'IDs de sessions valides, il peut lancer des scripts automatisés pour tester toutes les autres routes de l'API (ex: /api/sessions/729/students, /api/sessions/729/delete, etc.).
+ Now that an attacker has a list of valid session IDs, they can launch automated scripts to test all the other API routes (e.g. /api/sessions/729/students, /api/sessions/729/delete, etc.).
 
-Si ces autres routes sont aussi mal protégées, la fuite de données "moyenne" devient une catastrophe critique (fuite des noms, emails, ou suppression de données).
+If these other routes are also poorly protected, the "medium" data leak becomes a critical catastrophe (leaking names, emails, or deleting data).
 
-### Conclusion de cette route :
+### Conclusion for this route:
 
 
-L'absence d'authentification sur la lecture des sessions permet une fuite d'informations (Information Leakage) qui facilite les attaques par ingénierie sociale et la reconnaissance pré-attaque. Elle expose également la structure organisationnelle de l'école à des tiers non autorisés."
+The absence of authentication on session reads allows an Information Leakage that facilitates social-engineering attacks and pre-attack reconnaissance. It also exposes the school's organizational structure to unauthorized third parties."
 
 
 ## 🌌 MilkyWay Code Notifier
-Ce script Node.js est un utilitaire de monitoring en temps réel pour la plateforme MilkyWay d'Epitech Strasbourg. Il intercepte les changements de codes de présence via WebSockets et les relaie instantanément sur un salon Discord via un Webhook.
+This Node.js script is a real-time monitoring utility for Epitech Strasbourg's MilkyWay platform. It intercepts attendance code changes via WebSockets and instantly relays them to a Discord channel through a Webhook.
 
-🚀 Fonctionnalités
-Connexion WebSocket Temps Réel : Utilise socket.io-client pour rester à l'écoute permanente du serveur.
+🚀 Features
+Real-Time WebSocket Connection: Uses socket.io-client to continuously listen to the server.
 
-Filtrage Intelligent : Le script ne relaie que les codes contenant "2026", évitant ainsi le spam de données obsolètes.
+Smart Filtering: The script only relays codes containing "2026", avoiding spam from obsolete data.
 
-Relais Discord : Intégration via Webhook pour recevoir les alertes sur mobile/desktop.
+Discord Relay: Webhook integration to receive alerts on mobile/desktop.
 
-Auto-Healing : Système de heartbeat et de reconnexion automatique en cas de coupure réseau ou de timeout serveur.
+Auto-Healing: Heartbeat system and automatic reconnection in case of a network drop or server timeout.
 
-Mimétisme Navigateur : Headers configurés pour simuler une connexion provenant d'un navigateur Chrome standard.
+Browser Mimicry: Headers configured to simulate a connection coming from a standard Chrome browser.
 
 🛠️ Installation
-Prérequis : Assurez-vous d'avoir Node.js installé.
+Prerequisites: Make sure you have Node.js installed.
 
-Installation des dépendances :
+Installing dependencies:
 
 Bash
 npm install socket.io-client axios
-Configuration :
+Configuration:
 
-Ouvrez le script.
+Open the script.
 
-Remplacez DISCORD_WEBHOOK par votre propre URL de webhook si nécessaire.
+Replace DISCORD_WEBHOOK with your own webhook URL if necessary.
 
-Lancement :
+Launch:
 
 Bash
 node index.js
-🧠 Fonctionnement Technique
-1. La Connexion (Socket.io)
-Le script se connecte au serveur milkyway.strasbourg.epitech.eu. Pour éviter d'être bloqué par d'éventuelles protections, il injecte des extraHeaders (User-Agent, Origin, Referer) pour se faire passer pour un client web légitime.
+🧠 Technical Overview
+1. The Connection (Socket.io)
+The script connects to the server milkyway.strasbourg.epitech.eu. To avoid being blocked by any protections, it injects extraHeaders (User-Agent, Origin, Referer) to pass itself off as a legitimate web client.
 
-2. Le Listener codeChange
-C'est le cœur du bot. Dès que le serveur émet l'événement codeChange, le script :
+2. The codeChange Listener
+This is the heart of the bot. As soon as the server emits the codeChange event, the script:
 
-Récupère l'objet data (contenant le code et la salle).
+Retrieves the data object (containing the code and the room).
 
-Vérifie la présence de la chaîne "2026" pour filtrer les sessions actuelles.
+Checks for the presence of the "2026" string to filter current sessions.
 
-Déclenche la fonction d'envoi Discord.
+Triggers the Discord send function.
 
-3. Résilience et Heartbeat
-Un setInterval vérifie l'état de la connexion toutes les 10 secondes. Si le socket tombe sans déclencher l'événement de déconnexion standard, le script force une reconnexion propre.
+3. Resilience and Heartbeat
+A setInterval checks the connection state every 10 seconds. If the socket drops without triggering the standard disconnect event, the script forces a clean reconnection.
 
-⚠️ Sécurité & Éthique
+⚠️ Security & Ethics
 [!CAUTION]
-Données Sensibles : L'URL du Webhook Discord est une clé d'accès. Ne partagez jamais ce script publiquement sans avoir retiré cette URL, sous peine de voir votre salon Discord spammé par des tiers.
+Sensitive Data: The Discord Webhook URL is an access key. Never share this script publicly without removing this URL, or your Discord channel may be spammed by third parties.
 
 [!IMPORTANT]
-Usage Pédagogique : Ce script est conçu dans un but d'étude des protocoles WebSockets et de l'automatisation de flux de données au sein de l'écosystème Epitech.
+Educational Use: This script is designed to study WebSocket protocols and data-flow automation within the Epitech ecosystem.
 
-📦 Dépendances
-socket.io-client : Pour la communication bidirectionnelle.
+📦 Dependencies
+socket.io-client: For bidirectional communication.
 
-axios : Pour les requêtes HTTP POST vers Discord.
+axios: For HTTP POST requests to Discord.

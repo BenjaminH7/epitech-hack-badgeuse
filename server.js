@@ -6,14 +6,20 @@ const http = require("http");
 const { Server } = require("socket.io");
 const bcrypt = require("bcrypt");
 const session = require("express-session");
+require("dotenv").config();
 
-const DISCORD_WEBHOOK = "REDACTED_DISCORD_WEBHOOK";
-const SERVER_URL = "https://milkyway.strasbourg.epitech.eu";
+const DISCORD_WEBHOOK = process.env.DISCORD_WEBHOOK;
+const SERVER_URL = process.env.SERVER_URL || "https://milkyway.strasbourg.epitech.eu";
 
-const ADMIN_USER = "ADMIN";
-const ADMIN_HASH = "REDACTED_ADMIN_HASH";
-const SESSION_SECRET = "REDACTED_SESSION_SECRET";
+const ADMIN_USER = process.env.ADMIN_USER || "ADMIN";
+const ADMIN_HASH = process.env.ADMIN_HASH;
+const SESSION_SECRET = process.env.SESSION_SECRET;
 const LAST_MSG_FILE = __dirname + "/last_discord_message.json";
+
+if (!SESSION_SECRET || !ADMIN_HASH || !DISCORD_WEBHOOK) {
+    console.error("Missing required env vars. Copy .env.example to .env and fill it in.");
+    process.exit(1);
+}
 
 const app = express();
 const httpServer = http.createServer(app);
